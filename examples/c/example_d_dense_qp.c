@@ -317,7 +317,8 @@ int main()
 	int nct = 2*dim.nb+2*dim.ng+2*dim.ns;
 	int nt = nvt+net+2*nct;
 	double *kkt = malloc(nt*nt*sizeof(double));
-	for(int ii=0; ii<nt*nt; ii++)
+	int ii;
+    for (ii =0; ii<nt*nt; ii++)
 		kkt[ii] = 0.0;
 
 	// set I to param at RHS

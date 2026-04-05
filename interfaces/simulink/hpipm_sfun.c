@@ -110,8 +110,10 @@ static void mdlInitializeSizes (SimStruct *S)
 	// compute sum of dimensions
 	nx_total = 0;
 	nu_total = 0;
-	for(int i = 0; i <= N; i++) nu_total += nu[i];
-    for(int i = 0; i <= N; i++) nx_total += nx[i];
+	int i;
+    for (i = 0; i <= N; i++) nu_total += nu[i];
+    int i;
+    for (i = 0; i <= N; i++) nx_total += nx[i];
 
     ssSetOutputPortVectorDimension(S, 0, nu_total);  // optimal input trajectory
     ssSetOutputPortVectorDimension(S, 1, nx_total);  // optimal state trajectory
@@ -257,11 +259,15 @@ static void mdlOutputs(SimStruct *S, int_T tid)
     // in_y_ref_e_sign = ssGetInputPortRealSignalPtrs(S, 2);
 
     // copy signals into local buffers
-    for (int i = 0; i < nx[0]; i++) in_x0[i] = (double)(*in_x0_sign[i]);
-    // for (int i = 0; i < {{ ocp.dims.ny }}; i++) in_y_ref[i] = (double)(*in_y_ref_sign[i]);
-    // for (int i = 0; i < {{ ocp.dims.ny_e }}; i++) in_y_ref_e[i] = (double)(*in_y_ref_e_sign[i]);
+    int i;
+    for (i = 0; i < nx[0]; i++) in_x0[i] = (double)(*in_x0_sign[i]);
+    // int i;
+    for (i = 0; i < {{ ocp.dims.ny }}; i++) in_y_ref[i] = (double)(*in_y_ref_sign[i]);
+    // int i;
+    for (i = 0; i < {{ ocp.dims.ny_e }}; i++) in_y_ref_e[i] = (double)(*in_y_ref_e_sign[i]);
 
-    // for (int i = 0; i < 4; i++) ssPrintf("x0[%d] = %f\n", i, in_x0[i]);
+    // int i;
+    for (i = 0; i < 4; i++) ssPrintf("x0[%d] = %f\n", i, in_x0[i]);
     // ssPrintf("\n");
 
     // set initial condition
@@ -269,7 +275,8 @@ static void mdlOutputs(SimStruct *S, int_T tid)
     d_ocp_qp_set_ubx(0, in_x0, qp);
     
     // update reference
-    // for (int ii = 0; ii < {{ocp.dims.N}}; ii++)
+    // int ii;
+    for (ii = 0; ii < {{ocp.dims.N}}; ii++)
         // ocp_nlp_cost_model_set(nlp_config, nlp_dims, nlp_in, ii, "yref", (void *) in_y_ref);
 
     // assign pointers to output signals 
