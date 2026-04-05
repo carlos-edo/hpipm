@@ -1053,6 +1053,8 @@ void OCP_QCQP_INIT_VAR(struct OCP_QCQP *qp, struct OCP_QCQP_SOL *qp_sol, struct 
 			lam_ug = qp_sol->lam[ii].pa+2*nb[ii]+ng[ii]+nq[ii];
 			d_lg = qp->d[ii].pa+nb[ii];
 			d_ug = qp->d[ii].pa+2*nb[ii]+ng[ii]+nq[ii];
+			d_lg_mask = qp->d_mask[ii].pa+nb[ii];
+			d_ug_mask = qp->d_mask[ii].pa+2*nb[ii]+ng[ii]+nq[ii];
 			ux = qp_sol->ux[ii].pa;
 			GEMV_T(nu[ii]+nx[ii], ng[ii], 1.0, qp->DCt+ii, 0, 0, qp_sol->ux+ii, 0, 0.0, qp_sol->t+ii, nb[ii], qp_sol->t+ii, nb[ii]);
 			for(jj=0; jj<ng[ii]; jj++)
